@@ -1,5 +1,13 @@
+using CinemaApi.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
+var connectionString = builder.Configuration.GetConnectionString("CinemaDb")
+    ?? throw new InvalidOperationException("CinemaDb connection string is missing.");
+
+builder.Services.AddDbContext<CinemaDbContext>(options =>
+    options.UseNpgsql(connectionString));
 // Add services to the container.
 
 builder.Services.AddControllers();
