@@ -1,4 +1,6 @@
-﻿using System;
+﻿//Session.cs represents a particular screening of a movie.
+
+using System;
 using System.Collections.Generic;
 
 namespace CinemaApi.Models

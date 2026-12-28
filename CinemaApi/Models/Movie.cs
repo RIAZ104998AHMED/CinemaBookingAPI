@@ -11,6 +11,8 @@ namespace CinemaApi.Models
 
         public int DurationMinutes { get; set; }
 
+        //This represents the relationship between a movie and its screenings.
+        //because, One movie can be shown several times during a day.
         public ICollection<Session> Sessions { get; set; }
             = new List<Session>();
     }
