@@ -8,11 +8,10 @@ namespace CinemaApi.Data
     {
         public static async Task SeedAsync(CinemaDbContext db)
         {
-            // Do not insert the initial data a second time.
+          
             if (await db.Movies.AnyAsync())
                 return;
 
-            // Keep the seeding operations together.
             await using var transaction =
                 await db.Database.BeginTransactionAsync();
 
@@ -60,7 +59,7 @@ namespace CinemaApi.Data
             await db.Sections.AddRangeAsync(
                 stalls1, balcony1, stalls2);
 
-            // 4. Generate the 98 physical seats.
+            // 4. 98 physical seats.
             var seats = new List<Seat>();
             int seatId = 1;
 
@@ -87,7 +86,7 @@ namespace CinemaApi.Data
 
             await db.Seats.AddRangeAsync(seats);
 
-            // 5. Calculate session 4's dynamic start time.
+            // 5. Calculate session 4s dynamic start time.
             var dynamicStart = DateTime.Now.AddMinutes(30);
 
             dynamicStart = new DateTime(
@@ -141,7 +140,6 @@ namespace CinemaApi.Data
             // 7. Save everything to PostgreSQL.
             await db.SaveChangesAsync();
 
-            // 8. Advance identity counters after assigning fixed IDs.
             await db.Database.ExecuteSqlRawAsync("""
                 ALTER TABLE "Movies" ALTER COLUMN "Id" RESTART WITH 4;
                 ALTER TABLE "Halls" ALTER COLUMN "Id" RESTART WITH 3;
