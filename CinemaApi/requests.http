@@ -1,0 +1,14 @@
+
+@host = https://localhost:7248
+### T1
+### 1: Student discount
+GET {{host}}/api/sessions/1/prices
+
+###  2: Student pays full price
+GET {{host}}/api/sessions/2/prices
+
+### 3: Different base price
+GET {{host}}/api/sessions/3/prices
+
+### Invalid session returns 404
+GET {{host}}/api/sessions/99/prices
