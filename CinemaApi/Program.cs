@@ -1,5 +1,13 @@
+using CinemaApi.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
+var connectionString = builder.Configuration.GetConnectionString("CinemaDb")
+    ?? throw new InvalidOperationException("CinemaDb connection string is missing.");
+
+builder.Services.AddDbContext<CinemaDbContext>(options =>
+    options.UseNpgsql(connectionString));
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -19,5 +27,16 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+
+// Initialize the cinema database
+// with required test data.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider
+        .GetRequiredService<CinemaDbContext>();
+
+    await CinemaDbSeeder.SeedAsync(db);
+}
 
 app.Run();
