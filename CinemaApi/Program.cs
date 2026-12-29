@@ -28,4 +28,15 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+
+// Initialize the cinema database
+// with required test data.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider
+        .GetRequiredService<CinemaDbContext>();
+
+    await CinemaDbSeeder.SeedAsync(db);
+}
+
 app.Run();
