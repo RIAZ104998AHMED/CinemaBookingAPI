@@ -106,7 +106,7 @@ The student discount applies only when the session begins before 17:00. At 17:00
 
 The UML diagram is stored in:
 
-`docs/diagrams/T1_Strategy.puml`
+`docs/diagrams/T1 diagram.png`
 
 The diagram illustrates the realization relationships between the four concrete strategies and `ITicketPricingStrategy`, together with the associations and dependencies involving the pricing service, controller, database context and response DTO.
 
