@@ -3,12 +3,12 @@ namespace CinemaApi.DTOs
 {
     public class ScheduleImportRow
     {
-        public int MovieId { get; set; }
+        public string Movie { get; set; } = string.Empty;
 
-        public int HallId { get; set; }
+        public string Hall { get; set; } = string.Empty;
 
-        public DateTime StartTime { get; set; }
+        public string Start { get; set; } = string.Empty;
 
-        public int BasePrice { get; set; }
+        public int Price { get; set; }
     }
 }

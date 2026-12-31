@@ -15,7 +15,7 @@ namespace CinemaApi.Patterns.TemplateMethod
             _context = context;
         }
 
-        // Template Method: defines the import workflow.
+        // T.M
         public async Task<int> ImportAsync(string content)
         {
             if (string.IsNullOrWhiteSpace(content))
@@ -24,13 +24,13 @@ namespace CinemaApi.Patterns.TemplateMethod
                     "Schedule content cannot be empty.");
             }
 
-            // Step 1: Parse the format-specific content.
+            //  1) Parse the format-specific content.
             var rows = Parse(content);
 
-            // Step 2: Validate the imported records.
+            // 2) Validate the imported records.
             await ValidateAsync(rows);
 
-            // Step 3: Convert rows into database entities.
+            // 3) Convert rows into database entities.
             var sessions = rows.Select(row => new Session
             {
                 MovieId = row.MovieId,
@@ -39,7 +39,7 @@ namespace CinemaApi.Patterns.TemplateMethod
                 BasePrice = row.BasePrice
             }).ToList();
 
-            // Step 4: Save the imported sessions.
+            // 4) Save the imported sessions.
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
@@ -51,11 +51,11 @@ namespace CinemaApi.Patterns.TemplateMethod
             return sessions.Count;
         }
 
-        // Each format must implement its own parser.
+        // every format must implement its own parser
         protected abstract List<ScheduleImportRow> Parse(
             string content);
 
-        // Shared validation for JSON and CSV imports.
+        // shared validation for JSON and CSV import
         private async Task ValidateAsync(
             List<ScheduleImportRow> rows)
         {
