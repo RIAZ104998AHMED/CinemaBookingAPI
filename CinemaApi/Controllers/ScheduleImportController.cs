@@ -31,8 +31,11 @@ namespace CinemaApi.Controllers
             StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> ImportSchedule(
             [FromQuery] string format,
-            [FromForm] IFormFile file)
+            [FromForm] ScheduleUploadRequest request)
         {
+            var file = request.File;
+
+            // Check whether a file was uploaded.
             if (file == null || file.Length == 0)
             {
                 return BadRequest(new
@@ -41,7 +44,7 @@ namespace CinemaApi.Controllers
                 });
             }
 
-            //limit 2 MB.
+            // Maximum allowed file size: 2 MB.
             const long maxFileSize = 2 * 1024 * 1024;
 
             if (file.Length > maxFileSize)
@@ -52,6 +55,7 @@ namespace CinemaApi.Controllers
                 });
             }
 
+            // Select the appropriate importer.
             ScheduleImporterBase importer;
 
             switch (format?.Trim().ToLowerInvariant())
@@ -73,6 +77,7 @@ namespace CinemaApi.Controllers
 
             try
             {
+                // Read the uploaded file as UTF-8 text.
                 using var reader = new StreamReader(
                     file.OpenReadStream(),
                     new UTF8Encoding(false),
@@ -80,6 +85,7 @@ namespace CinemaApi.Controllers
 
                 string content = await reader.ReadToEndAsync();
 
+                // Execute the Template Method workflow.
                 ScheduleImportResult result =
                     await importer.ImportAsync(content);
 
