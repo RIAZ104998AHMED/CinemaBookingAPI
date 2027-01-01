@@ -2,6 +2,7 @@ using CinemaApi.Data;
 using Microsoft.EntityFrameworkCore;
 using CinemaApi.Patterns.Strategy;
 using CinemaApi.Services;
+using CinemaApi.Patterns.TemplateMethod;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,7 +18,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 
-// T1: Register ticket pricing strategies.
+// Register ticket pricing strategies.
 builder.Services.AddScoped<ITicketPricingStrategy, AdultPricingStrategy>();
 
 builder.Services.AddScoped<ITicketPricingStrategy, StudentPricingStrategy>();
@@ -28,6 +29,9 @@ builder.Services.AddScoped<ITicketPricingStrategy, SeniorPricingStrategy>();
 
 // Register the ticket pricing service.
 builder.Services.AddScoped<TicketPricingService>();
+
+builder.Services.AddScoped<JsonScheduleImporter>();
+builder.Services.AddScoped<CsvScheduleImporter>();
 
 
 var app = builder.Build();

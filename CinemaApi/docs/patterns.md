@@ -167,4 +167,31 @@ The Strategy pattern provides a flexible and maintainable approach to calculatin
 By separating pricing algorithms from the controller and coordinating them through `TicketPricingService`, the implementation supports interchangeable ticket categories, easier testing and future extension.
 
 The implementation was verified using the required cinema sessions and their expected ticket prices.
+
+
+
+## T2 — Schedule Import: Template Method and Factory Method
+
+**Pattern categories:** Template Method (Behavioral), Factory Method (Creational).
+
+**Purpose:** Import cinema screening schedules from JSON and semicolon-separated CSV files while reusing common validation and database persistence logic.
+
+### Implementation
+
+`ScheduleImporterBase` defines `ImportAsync()`, which controls the processing sequence. The concrete classes `JsonScheduleImporter` and `CsvScheduleImporter` inherit this workflow.
+
+The abstract method `CreateParser()` acts as the Factory Method. Each concrete importer overrides it to create its corresponding parser, which implements `IScheduleParser`.
+
+The parser converts uploaded data into `ScheduleImportRow` objects. The shared import workflow validates movie titles, hall names, dates, and prices, then saves accepted sessions using Entity Framework Core.
+
+The API returns a `ScheduleImportResult` containing the number of imported records, skipped records, and validation errors.
+
+**API endpoint:** `POST /api/schedule/import?format=json|csv`
+
+**Benefits:** Reduced duplication, separation of responsibilities, interchangeable file parsers, and easier extension to additional formats.
+
+**UML diagram:** `diagrams/T2 diagram.png`
+
+
+
  
